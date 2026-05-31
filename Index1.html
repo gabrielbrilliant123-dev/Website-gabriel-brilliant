@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Dunia Hewan & Tumbuhan — Kelas 3 SD</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2ecc71;
+    --green-dark: #27ae60;
+    --green-light: #a8f0c6;
+    --yellow: #f9ca24;
+    --orange: #f0932b;
+    --blue: #74b9ff;
+    --blue-dark: #0984e3;
+    --pink: #fd79a8;
+    --purple: #a29bfe;
+    --red: #ff7675;
+    --bg: #f0fff4;
+    --card: #ffffff;
+    --text: #2d3436;
+    --shadow: 0 8px 32px rgba(46,204,113,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== ANIMATED BG ===== */
+  .bg-blobs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 50%; opacity: 0.18; animation: floatBlob 8s ease-in-out infinite;
+  }
+  .blob1 { width: 320px; height: 320px; background: var(--green); top: -80px; left: -80px; animation-delay: 0s; }
+  .blob2 { width: 250px; height: 250px; background: var(--yellow); top: 40%; right: -60px; animation-delay: 2s; }
+  .blob3 { width: 200px; height: 200px; background: var(--blue); bottom: -60px; left: 30%; animation-delay: 4s; }
+  .blob4 { width: 180px; height: 180px; background: var(--pink); top: 60%; left: 10%; animation-delay: 1s; }
+  @keyframes floatBlob {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(20px,-20px) scale(1.05); }
+    66% { transform: translate(-15px,15px) scale(0.95); }
+  }
+
+  /* ===== LAYOUT ===== */
+  .wrapper { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  /* ===== HEADER ===== */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 30px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 18px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(46,204,113,0.4);
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(32px, 7vw, 58px);
+    background: linear-gradient(135deg, #27ae60, #2ecc71, #f9ca24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: #636e72;
+    font-weight: 600;
+  }
+  .hero-emojis {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* ===== NAV TABS ===== */
+  .tab-nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .tab-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: white;
+    color: #636e72;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border-color: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46,204,113,0.4);
+  }
+
+  /* ===== SECTION ===== */
+  .section { display: none; animation: fadeIn 0.5s ease both; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: var(--green-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border: 2px solid rgba(46,204,113,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(46,204,113,0.2); }
+
+  /* ===== MATERI GRID ===== */
+  .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+  .materi-card {
+    border-radius: 20px;
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+  .materi-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: rgba(255,255,255,0.2);
+  }
+  .materi-card:hover::before { opacity: 1; }
+  .materi-card:hover { transform: translateY(-6px) scale(1.02); }
+
+  .materi-card .icon { font-size: 48px; margin-bottom: 12px; display: block; }
+  .materi-card h3 { font-family: 'Fredoka One', cursive; font-size: 20px; color: white; margin-bottom: 6px; }
+  .materi-card p { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 600; line-height: 1.5; }
+
+  .mc1 { background: linear-gradient(135deg, #00b894, #00cec9); }
+  .mc2 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+  .mc3 { background: linear-gradient(135deg, #e17055, #fdcb6e); }
+  .mc4 { background: linear-gradient(135deg, #fd79a8, #e84393); }
+  .mc5 { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+  .mc6 { background: linear-gradient(135deg, #00b894, #55efc4); }
+
+  /* ===== INFO PANEL ===== */
+  .info-panel {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    margin-top: 20px;
+    border-left: 6px solid var(--green);
+    animation: fadeIn 0.4s ease;
+  }
+  .info-panel.show { display: block; }
+  .info-panel h3 { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--green-dark); margin-bottom: 14px; }
+  .info-panel .fact-list { list-style: none; }
+  .info-panel .fact-list li {
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8fffe;
+    border: 1.5px solid #e0f5ea;
+  }
+  .info-panel .fact-list li span.dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+  }
+  .close-btn {
+    background: #ff7675;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: all 0.2s;
+  }
+  .close-btn:hover { background: #d63031; transform: scale(1.05); }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .quiz-progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e0f5ea;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--yellow));
+    border-radius: 6px;
+    transition: width 0.5s ease;
+  }
+  .score-badge {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: white;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(249,202,36,0.4);
+  }
+  .question-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border: 2px solid rgba(46,204,113,0.15);
+  }
+  .question-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+  .question-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:500px){ .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    background: #f8fffe;
+    border: 2.5px solid #e0f5ea;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #e0f5ea;
+    border-color: var(--green);
+    transform: translateX(4px);
+  }
+  .option-btn.correct {
+    background: #d4efdf;
+    border-color: var(--green-dark);
+    color: var(--green-dark);
+    animation: correctPop 0.4s ease;
+  }
+  .option-btn.wrong {
+    background: #fde8e8;
+    border-color: var(--red);
+    color: #c0392b;
+    animation: shake 0.4s ease;
+  }
+  @keyframes correctPop { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  .option-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feedback-msg {
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 14px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-msg.show { display: flex; }
+  .feedback-msg.correct-fb { background: #d4efdf; color: #1e8449; border: 2px solid #82e0aa; }
+  .feedback-msg.wrong-fb { background: #fde8e8; color: #c0392b; border: 2px solid #f1948a; }
+
+  .next-btn {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 32px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    display: none;
+    transition: all 0.2s;
+    box-shadow: 0 6px 16px rgba(46,204,113,0.4);
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(46,204,113,0.5); }
+  .next-btn.show { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* ===== RESULT ===== */
+  .result-card {
+    text-align: center;
+    background: white;
+    border-radius: 24px;
+    padding: 40px 28px;
+    box-shadow: 0 16px 48px rgba(46,204,113,0.2);
+  }
+  .result-emoji { font-size: 80px; margin-bottom: 16px; animation: bounce 1s infinite; }
+  .result-title { font-family: 'Fredoka One', cursive; font-size: 32px; color: var(--green-dark); margin-bottom: 8px; }
+  .result-score { font-size: 56px; font-weight: 900; color: var(--green); margin: 12px 0; }
+  .result-msg { font-size: 16px; font-weight: 600; color: #636e72; margin-bottom: 24px; }
+  .retry-btn {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 16px rgba(9,132,227,0.4);
+  }
+  .retry-btn:hover { transform: translateY(-2px); }
+
+  /* ===== DRAG DROP ===== */
+  .dragdrop-container { }
+  .dragdrop-intro {
+    background: linear-gradient(135deg, #e0f5ea, #b2dfdb);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .items-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    min-height: 56px;
+    background: #f8fffe;
+    border: 2.5px dashed #a8f0c6;
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .drag-item {
+    background: white;
+    border: 2.5px solid var(--green-light);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: grab;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    user-select: none;
+  }
+  .drag-item:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+  .drag-item.dragging { opacity: 0.4; transform: scale(0.95); }
+
+  .drop-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:520px){ .drop-zones { grid-template-columns: 1fr; } }
+
+  .drop-zone {
+    border-radius: 16px;
+    min-height: 140px;
+    padding: 16px;
+    border: 3px dashed rgba(255,255,255,0.6);
+    transition: all 0.2s;
+  }
+  .drop-zone.dragover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  .drop-zone-header {
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    color: white;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dz-hewan { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+  .dz-tumbuhan { background: linear-gradient(135deg, #00b894, #55efc4); }
+
+  .drop-zone .dropped-items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dropped-chip {
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .dropped-chip:hover { background: white; transform: scale(1.05); }
+
+  .check-sort-btn {
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 6px 16px rgba(240,147,43,0.4);
+    display: block;
+    width: 100%;
+  }
+  .check-sort-btn:hover { transform: translateY(-2px); }
+  .sort-result {
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .sort-result.show { display: block; }
+
+  /* ===== MEMORY GAME ===== */
+  .memory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .moves-badge, .matches-badge {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .moves-badge { background: #ffeaa7; color: #6c5c00; }
+  .matches-badge { background: #d4efdf; color: #1e8449; }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media(max-width:400px){ .memory-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    cursor: pointer;
+    perspective: 600px;
+    transition: transform 0.2s;
+  }
+  .mem-card:hover:not(.flipped):not(.matched) { transform: scale(1.05); }
+  .mem-card-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    border-radius: 14px;
+  }
+  .mem-card.flipped .mem-card-inner,
+  .mem-card.matched .mem-card-inner {
+    transform: rotateY(180deg);
+  }
+  .mem-front, .mem-back {
+    position: absolute; inset: 0;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .mem-front {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .mem-back {
+    background: white;
+    transform: rotateY(180deg);
+    font-size: 36px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border: 2.5px solid #e0f5ea;
+  }
+  .mem-card.matched .mem-back {
+    background: #d4efdf;
+    border-color: var(--green);
+    animation: matchPop 0.5s ease;
+  }
+  @keyframes matchPop {
+    0%{transform:rotateY(180deg) scale(1)}
+    50%{transform:rotateY(180deg) scale(1.15)}
+    100%{transform:rotateY(180deg) scale(1)}
+  }
+
+  .new-game-btn {
+    background: linear-gradient(135deg, var(--purple), #6c5ce7);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 16px rgba(162,155,254,0.4);
+  }
+  .new-game-btn:hover { transform: translateY(-2px); }
+
+  .win-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .win-overlay.show { display: flex; }
+  .win-box {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    max-width: 340px;
+    width: 90%;
+    animation: fadeIn 0.4s ease;
+  }
+  .win-emoji { font-size: 64px; animation: bounce 1s infinite; }
+  .win-title { font-family: 'Fredoka One', cursive; font-size: 28px; color: var(--green-dark); margin: 12px 0 6px; }
+  .win-sub { font-size: 15px; font-weight: 600; color: #636e72; margin-bottom: 20px; }
+
+  /* ===== WORD MATCH ===== */
+  .wordmatch-container { }
+  .wm-instruction {
+    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #6c4f00;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wm-pairs { display: flex; flex-direction: column; gap: 12px; }
+  .wm-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .wm-word {
+    background: white;
+    border: 2.5px solid var(--green-light);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 140px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wm-arrow { font-size: 20px; color: var(--green); flex-shrink: 0; }
+  .wm-select {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2.5px solid #e0f5ea;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    background: #f8fffe;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2327ae60' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .wm-select:focus { border-color: var(--green); outline: none; }
+  .wm-select.correct { border-color: var(--green-dark); background-color: #d4efdf; }
+  .wm-select.wrong { border-color: var(--red); background-color: #fde8e8; }
+  .check-wm-btn {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 6px 16px rgba(9,132,227,0.4);
+    display: block;
+    width: 100%;
+  }
+  .check-wm-btn:hover { transform: translateY(-2px); }
+  .wm-result {
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .wm-result.show { display: block; }
+
+  /* ===== STARS ===== */
+  .stars { display: flex; gap: 4px; justify-content: center; margin: 12px 0; }
+  .star { font-size: 32px; animation: starPop 0.4s ease both; }
+  @keyframes starPop { 0%{transform:scale(0) rotate(-20deg)} 60%{transform:scale(1.3) rotate(5deg)} 100%{transform:scale(1) rotate(0)} }
+
+  /* ===== OWNERSHIP CARD ===== */
+  .owner-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 22px 28px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 32px rgba(15,52,96,0.35);
+    border: 1.5px solid rgba(116,185,255,0.2);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .owner-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(116,185,255,0.08);
+  }
+  .owner-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(46,204,113,0.08);
+  }
+  .owner-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(46,204,113,0.4);
+    border: 3px solid rgba(255,255,255,0.15);
+  }
+  .owner-info { flex: 1; z-index: 1; }
+  .owner-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(116,185,255,0.8);
+    margin-bottom: 4px;
+  }
+  .owner-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .owner-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .owner-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .owner-badge {
+    background: linear-gradient(135deg, var(--green), #00b894);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(46,204,113,0.4);
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #95a5a6;
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 14px;
+    border-radius: 3px;
+    animation: confettiFall 3s ease-in forwards;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== TOOLTIP / FUN FACT ===== */
+  .funfact-strip {
+    background: linear-gradient(135deg, var(--blue), #6c5ce7);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: white;
+    margin-top: 20px;
+  }
+  .funfact-strip .ff-icon { font-size: 28px; flex-shrink: 0; }
+  .funfact-strip h4 { font-family: 'Fredoka One', cursive; font-size: 16px; margin-bottom: 4px; }
+  .funfact-strip p { font-size: 13px; font-weight: 600; opacity: 0.92; line-height: 1.5; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px){
+    .materi-grid { grid-template-columns: 1fr 1fr; }
+    .tab-btn { font-size: 12px; padding: 8px 14px; }
+  }
+  @media(max-width:380px){
+    .materi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🎒 IPS · Kelas 3 SD</div>
+    <div class="hero-emojis">🌿🦁🌸🐬🌳🦋</div>
+    <h1>Dunia Hewan<br>&amp; Tumbuhan</h1>
+    <p>Belajar sambil bermain — seru banget! ✨</p>
+  </div>
+
+  <!-- OWNERSHIP -->
+  <div class="owner-card">
+    <div class="owner-avatar">👨‍🎓</div>
+    <div class="owner-info">
+      <div class="owner-label">✦ Dibuat oleh</div>
+      <div class="owner-name">Gabriel Brilliant Ofellio</div>
+      <div class="owner-meta">
+        <span>🎓 PGSD Prajab</span>
+        <span>📚 Kelas 4B</span>
+        <span>🌿 IPS · Kelas 3 SD</span>
+      </div>
+    </div>
+    <div class="owner-badge">© Milikku</div>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('materi')">📚 Materi</button>
+    <button class="tab-btn" onclick="showTab('quiz')">🎯 Kuis</button>
+    <button class="tab-btn" onclick="showTab('sortir')">🗂️ Sortir</button>
+    <button class="tab-btn" onclick="showTab('memori')">🃏 Memori</button>
+    <button class="tab-btn" onclick="showTab('pasang')">🔗 Pasangkan</button>
+  </div>
+
+  <!-- ==================== MATERI ==================== -->
+  <div class="section active" id="tab-materi">
+    <div class="section-title">📖 Pilih Topik untuk Belajar</div>
+
+    <div class="materi-grid">
+      <div class="materi-card mc1" onclick="showInfo('hewan-piaraan')">
+        <span class="icon">🐕</span>
+        <h3>Hewan Peliharaan</h3>
+        <p>Hewan yang dijaga & dirawat manusia di rumah</p>
+      </div>
+      <div class="materi-card mc2" onclick="showInfo('hewan-liar')">
+        <span class="icon">🦁</span>
+        <h3>Hewan Liar</h3>
+        <p>Hewan yang hidup bebas di alam</p>
+      </div>
+      <div class="materi-card mc3" onclick="showInfo('tumbuhan-buah')">
+        <span class="icon">🍎</span>
+        <h3>Tumbuhan Buah</h3>
+        <p>Tumbuhan yang menghasilkan buah yang bisa dimakan</p>
+      </div>
+      <div class="materi-card mc4" onclick="showInfo('tumbuhan-hias')">
+        <span class="icon">🌸</span>
+        <h3>Tumbuhan Hias</h3>
+        <p>Tumbuhan cantik untuk mempercantik rumah</p>
+      </div>
+      <div class="materi-card mc5" onclick="showInfo('manfaat-hewan')">
+        <span class="icon">🥛</span>
+        <h3>Manfaat Hewan</h3>
+        <p>Kegunaan hewan bagi kehidupan manusia</p>
+      </div>
+      <div class="materi-card mc6" onclick="showInfo('manfaat-tumbuhan')">
+        <span class="icon">💊</span>
+        <h3>Manfaat Tumbuhan</h3>
+        <p>Kegunaan tumbuhan bagi kehidupan manusia</p>
+      </div>
+    </div>
+
+    <!-- INFO PANELS -->
+    <div class="info-panel" id="info-hewan-piaraan">
+      <h3>🐕 Hewan Peliharaan</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>Hewan peliharaan adalah hewan yang dipelihara oleh manusia di rumah.</li>
+        <li><span class="dot">2</span>Contoh hewan peliharaan: kucing 🐱, anjing 🐶, kelinci 🐰, ikan 🐟, burung 🐦, hamster.</li>
+        <li><span class="dot">3</span>Hewan peliharaan perlu diberi makan, minum, dan kandang yang bersih setiap hari.</li>
+        <li><span class="dot">4</span>Merawat hewan peliharaan mengajarkan kita untuk bertanggung jawab dan menyayangi makhluk hidup.</li>
+        <li><span class="dot">5</span>Hewan peliharaan bisa menjadi teman bermain yang menyenangkan!</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Kucing bisa tidur hingga 16 jam sehari! Mereka adalah hewan yang paling banyak dipelihara di seluruh dunia. 😸</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('hewan-piaraan')">✕ Tutup</button>
+    </div>
+
+    <div class="info-panel" id="info-hewan-liar">
+      <h3>🦁 Hewan Liar</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>Hewan liar adalah hewan yang hidup bebas di alam, bukan dipelihara manusia.</li>
+        <li><span class="dot">2</span>Contoh hewan liar: singa 🦁, gajah 🐘, harimau 🐯, monyet 🐒, elang 🦅, buaya 🐊.</li>
+        <li><span class="dot">3</span>Hewan liar mencari makan sendiri di alam seperti hutan, padang rumput, dan laut.</li>
+        <li><span class="dot">4</span>Kita harus menjaga hewan liar agar tidak punah. Jangan memburu hewan liar!</li>
+        <li><span class="dot">5</span>Hewan liar yang dilindungi di Indonesia: komodo 🦎, orang utan, dan harimau sumatera.</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Gajah adalah hewan darat terbesar di dunia. Mereka bisa minum hingga 200 liter air dalam sehari! 🐘</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('hewan-liar')">✕ Tutup</button>
+    </div>
+
+    <div class="info-panel" id="info-tumbuhan-buah">
+      <h3>🍎 Tumbuhan Buah</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>Tumbuhan buah adalah tumbuhan yang menghasilkan buah yang bisa kita makan.</li>
+        <li><span class="dot">2</span>Contoh tumbuhan buah: pohon mangga 🥭, pohon pisang 🍌, pohon apel 🍎, pohon jeruk 🍊.</li>
+        <li><span class="dot">3</span>Buah-buahan mengandung vitamin dan mineral yang baik untuk kesehatan tubuh kita.</li>
+        <li><span class="dot">4</span>Tumbuhan buah tumbuh dari biji yang kemudian berkembang menjadi pohon besar.</li>
+        <li><span class="dot">5</span>Tumbuhan perlu sinar matahari ☀️, air 💧, dan tanah yang subur untuk tumbuh dengan baik.</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Pisang tumbuh dari tanaman yang disebut herba raksasa, bukan pohon yang sesungguhnya! Indonesia adalah penghasil pisang terbesar. 🍌</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('tumbuhan-buah')">✕ Tutup</button>
+    </div>
+
+    <div class="info-panel" id="info-tumbuhan-hias">
+      <h3>🌸 Tumbuhan Hias</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>Tumbuhan hias adalah tumbuhan yang ditanam karena keindahan bentuk, warna, atau bunganya.</li>
+        <li><span class="dot">2</span>Contoh tumbuhan hias: mawar 🌹, melati 🌸, kaktus 🌵, pohon hias, anggrek.</li>
+        <li><span class="dot">3</span>Tumbuhan hias bisa mempercantik rumah, taman, dan ruangan kita.</li>
+        <li><span class="dot">4</span>Selain indah, beberapa tumbuhan hias juga bisa membersihkan udara di dalam ruangan.</li>
+        <li><span class="dot">5</span>Melati adalah bunga nasional Indonesia yang harum dan cantik. 🇮🇩</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Kaktus bisa menyimpan air di batangnya dan bisa hidup berbulan-bulan tanpa disiram di padang pasir yang kering! 🌵</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('tumbuhan-hias')">✕ Tutup</button>
+    </div>
+
+    <div class="info-panel" id="info-manfaat-hewan">
+      <h3>🥛 Manfaat Hewan bagi Manusia</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>🍖 <b>Sumber makanan</b> — sapi, ayam, ikan, dan kambing memberikan daging dan telur untuk kita makan.</li>
+        <li><span class="dot">2</span>🥛 <b>Sumber minuman</b> — sapi dan kambing menghasilkan susu yang menyehatkan.</li>
+        <li><span class="dot">3</span>👕 <b>Bahan pakaian</b> — domba menghasilkan wol, ulat sutra menghasilkan benang sutra.</li>
+        <li><span class="dot">4</span>🚜 <b>Membantu pekerjaan</b> — kuda dan sapi membantu membajak sawah dan mengangkut barang.</li>
+        <li><span class="dot">5</span>💊 <b>Obat-obatan</b> — beberapa bahan obat berasal dari hewan seperti madu dari lebah 🍯.</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Lebah madu adalah satu-satunya serangga yang menghasilkan makanan yang dimakan manusia. Satu sarang lebah bisa berisi 60.000 lebah! 🐝</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('manfaat-hewan')">✕ Tutup</button>
+    </div>
+
+    <div class="info-panel" id="info-manfaat-tumbuhan">
+      <h3>💊 Manfaat Tumbuhan bagi Manusia</h3>
+      <ul class="fact-list">
+        <li><span class="dot">1</span>🍚 <b>Sumber makanan</b> — padi, jagung, singkong, sayur-sayuran adalah makanan kita sehari-hari.</li>
+        <li><span class="dot">2</span>💊 <b>Obat-obatan</b> — jahe, kunyit, temulawak digunakan sebagai obat tradisional.</li>
+        <li><span class="dot">3</span>🪵 <b>Bahan bangunan</b> — kayu dari pohon digunakan untuk membuat rumah dan perabot.</li>
+        <li><span class="dot">4</span>🌬️ <b>Menghasilkan oksigen</b> — tumbuhan menyerap karbon dioksida dan menghasilkan oksigen untuk kita bernapas.</li>
+        <li><span class="dot">5</span>🌳 <b>Mencegah banjir</b> — akar pohon menyerap air hujan sehingga mencegah banjir dan tanah longsor.</li>
+      </ul>
+      <div class="funfact-strip">
+        <span class="ff-icon">💡</span>
+        <div><h4>Tahukah Kamu?</h4><p>Satu pohon besar bisa menghasilkan oksigen yang cukup untuk empat orang bernapas selama satu hari! 🌳</p></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo('manfaat-tumbuhan')">✕ Tutup</button>
+    </div>
+
+  </div><!-- /materi -->
+
+  <!-- ==================== QUIZ ==================== -->
+  <div class="section" id="tab-quiz">
+    <div class="section-title">🎯 Kuis Seru!</div>
+    <div id="quiz-area"></div>
+  </div>
+
+  <!-- ==================== SORTIR ==================== -->
+  <div class="section" id="tab-sortir">
+    <div class="section-title">🗂️ Ayo Sortir!</div>
+    <div class="card dragdrop-container">
+      <div class="dragdrop-intro">
+        <span>👆</span>
+        <span>Seret nama-nama di bawah ini ke kotak yang tepat! Apakah itu Hewan atau Tumbuhan?</span>
+      </div>
+
+      <div class="items-pool" id="items-pool"></div>
+
+      <div class="drop-zones">
+        <div class="drop-zone dz-hewan" id="dz-hewan"
+          ondragover="handleDragOver(event)"
+          ondrop="handleDrop(event,'hewan')"
+          ondragleave="handleDragLeave(event)">
+          <div class="drop-zone-header">🦁 Hewan</div>
+          <div class="dropped-items" id="dropped-hewan"></div>
+        </div>
+        <div class="drop-zone dz-tumbuhan" id="dz-tumbuhan"
+          ondragover="handleDragOver(event)"
+          ondrop="handleDrop(event,'tumbuhan')"
+          ondragleave="handleDragLeave(event)">
+          <div class="drop-zone-header">🌿 Tumbuhan</div>
+          <div class="dropped-items" id="dropped-tumbuhan"></div>
+        </div>
+      </div>
+
+      <button class="check-sort-btn" onclick="checkSort()">✅ Periksa Jawabanku!</button>
+      <div class="sort-result" id="sort-result"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MEMORI ==================== -->
+  <div class="section" id="tab-memori">
+    <div class="section-title">🃏 Permainan Memori</div>
+    <div class="card">
+      <div class="memory-header">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div class="moves-badge">👣 Langkah: <span id="moves-count">0</span></div>
+          <div class="matches-badge">✅ Pasangan: <span id="matches-count">0</span>/8</div>
+        </div>
+        <button class="new-game-btn" onclick="initMemory()">🔄 Main Lagi</button>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PASANGKAN ==================== -->
+  <div class="section" id="tab-pasang">
+    <div class="section-title">🔗 Pasangkan yang Tepat!</div>
+    <div class="card wordmatch-container">
+      <div class="wm-instruction">
+        <span>🎯</span>
+        <span>Pilih jawaban yang tepat untuk setiap pertanyaan di bawah ini!</span>
+      </div>
+      <div class="wm-pairs" id="wm-pairs"></div>
+      <button class="check-wm-btn" onclick="checkWordMatch()">✅ Periksa Jawabanku!</button>
+      <div class="wm-result" id="wm-result"></div>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<div class="footer">🌿 Bahan Ajar IPS · Hewan &amp; Tumbuhan · Kelas 3 SD<br>Dibuat oleh <strong>Gabriel Brilliant Ofellio</strong> — PGSD Prajab 4B 🌿</div>
+
+<!-- WIN OVERLAY -->
+<div class="win-overlay" id="win-overlay" onclick="closeWin()">
+  <div class="win-box" onclick="event.stopPropagation()">
+    <div class="win-emoji">🏆</div>
+    <div class="win-title">Hebat! Kamu Menang!</div>
+    <div class="win-sub" id="win-sub-text">Semua pasangan ditemukan!</div>
+    <div class="stars" id="win-stars"></div>
+    <button class="new-game-btn" onclick="closeWin();initMemory();">🔄 Main Lagi</button>
+  </div>
+</div>
+
+<script>
+// ==============================
+// TAB
+// ==============================
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+
+  if (id === 'quiz' && !quizInitialized) initQuiz();
+  if (id === 'sortir' && !sortInitialized) initSort();
+  if (id === 'memori' && !memoryInitialized) initMemory();
+  if (id === 'pasang' && !wmInitialized) initWordMatch();
+}
+
+// ==============================
+// MATERI INFO PANEL
+// ==============================
+function showInfo(id) {
+  document.querySelectorAll('.info-panel').forEach(p => p.classList.remove('show'));
+  const panel = document.getElementById('info-'+id);
+  panel.classList.add('show');
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+function closeInfo(id) {
+  document.getElementById('info-'+id).classList.remove('show');
+}
+
+// ==============================
+// QUIZ
+// ==============================
+let quizInitialized = false;
+let currentQ = 0, score = 0, answered = false;
+
+const questions = [
+  { q: "Hewan ini sering dipelihara di rumah sebagai teman bermain...", emoji: "🐱", options: ["Singa", "Harimau", "Kucing", "Buaya"], answer: 2 },
+  { q: "Tumbuhan ini menghasilkan buah yang berwarna kuning dan rasanya manis...", emoji: "🍌", options: ["Pohon Mangga", "Pohon Pisang", "Pohon Jeruk", "Pohon Apel"], answer: 1 },
+  { q: "Hewan ini hidup di hutan dan merupakan raja hutan...", emoji: "🦁", options: ["Kucing", "Anjing", "Singa", "Kuda"], answer: 2 },
+  { q: "Bunga nasional Indonesia yang harum baunya adalah...", emoji: "🌸", options: ["Mawar", "Anggrek", "Melati", "Kaktus"], answer: 2 },
+  { q: "Hewan ini menghasilkan madu yang enak dan menyehatkan...", emoji: "🍯", options: ["Kupu-kupu", "Nyamuk", "Lalat", "Lebah"], answer: 3 },
+  { q: "Tumbuhan ini bisa menyimpan air di batangnya dan tahan kekeringan...", emoji: "🌵", options: ["Mawar", "Melati", "Kaktus", "Anggrek"], answer: 2 },
+  { q: "Manfaat tumbuhan bagi manusia BUKAN yang berikut ini...", emoji: "🌳", options: ["Menghasilkan oksigen", "Sumber makanan", "Menambah polusi", "Bahan bangunan"], answer: 2 },
+  { q: "Hewan yang menghasilkan susu untuk diminum manusia adalah...", emoji: "🥛", options: ["Ayam", "Sapi", "Ikan", "Burung"], answer: 1 },
+  { q: "Tumbuhan padi berguna sebagai...", emoji: "🍚", options: ["Obat-obatan", "Bahan pakaian", "Sumber makanan (nasi)", "Bahan bangunan"], answer: 2 },
+  { q: "Hewan yang dilindungi dan menjadi ciri khas Indonesia adalah...", emoji: "🦎", options: ["Singa", "Jerapah", "Panda", "Komodo"], answer: 3 },
+];
+
+function initQuiz() {
+  quizInitialized = true;
+  currentQ = 0; score = 0; answered = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quiz-area');
+  if (currentQ >= questions.length) {
+    const pct = Math.round(score/questions.length*100);
+    let emoji = pct >= 80 ? '🏆' : pct >= 60 ? '😊' : '💪';
+    let msg = pct >= 80 ? 'Luar biasa! Kamu sangat pintar!' : pct >= 60 ? 'Bagus! Terus belajar ya!' : 'Jangan menyerah, coba lagi!';
+    let stars = pct >= 90 ? 3 : pct >= 70 ? 2 : 1;
+    let starsHTML = '⭐'.repeat(stars);
+    area.innerHTML = `
+      <div class="result-card">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-title">Kuis Selesai!</div>
+        <div class="result-score">${score}/${questions.length}</div>
+        <div class="stars">${starsHTML.split('').map((s,i)=>`<span class="star" style="animation-delay:${i*0.15}s">${s}</span>`).join('')}</div>
+        <div class="result-msg">${msg}</div>
+        <button class="retry-btn" onclick="initQuiz()">🔄 Coba Lagi</button>
+      </div>`;
+    if (pct >= 80) confetti();
+    return;
+  }
+
+  const q = questions[currentQ];
+  const progress = ((currentQ) / questions.length * 100).toFixed(0);
+  area.innerHTML = `
+    <div class="quiz-header">
+      <div style="font-size:14px;font-weight:800;color:#636e72">Soal ${currentQ+1} dari ${questions.length}</div>
+      <div class="score-badge">⭐ ${score} poin</div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+    <div class="question-card">
+      <div class="question-num">Pertanyaan ${currentQ+1}</div>
+      <span class="question-emoji">${q.emoji}</span>
+      <div class="question-text">${q.q}</div>
+      <div class="options-grid">
+        ${q.options.map((opt,i) => `
+          <button class="option-btn" id="opt-${i}" onclick="answerQuiz(${i})">
+            <span class="option-letter">${'ABCD'[i]}</span>
+            ${opt}
+          </button>`).join('')}
+      </div>
+      <div class="feedback-msg" id="feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+        ${currentQ+1 < questions.length ? 'Lanjut ➡️' : 'Lihat Hasil 🏆'}
+      </button>
+    </div>`;
+  answered = false;
+}
+
+function answerQuiz(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const fb = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next-btn');
+
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+  if (chosen === q.answer) {
+    score++;
+    document.getElementById('opt-'+chosen).classList.add('correct');
+    fb.className = 'feedback-msg correct-fb show';
+    fb.innerHTML = '✅ Benar! Hebat sekali! 🎉';
+  } else {
+    document.getElementById('opt-'+chosen).classList.add('wrong');
+    document.getElementById('opt-'+q.answer).classList.add('correct');
+    fb.className = 'feedback-msg wrong-fb show';
+    fb.innerHTML = `❌ Kurang tepat. Jawaban benar: <b>${q.options[q.answer]}</b>`;
+  }
+  nextBtn.classList.add('show');
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuiz();
+}
+
+// ==============================
+// DRAG & DROP SORT
+// ==============================
+let sortInitialized = false;
+const sortItems = [
+  { name: '🐘 Gajah', cat: 'hewan' },
+  { name: '🌹 Mawar', cat: 'tumbuhan' },
+  { name: '🐬 Lumba-lumba', cat: 'hewan' },
+  { name: '🍎 Pohon Apel', cat: 'tumbuhan' },
+  { name: '🦋 Kupu-kupu', cat: 'hewan' },
+  { name: '🌵 Kaktus', cat: 'tumbuhan' },
+  { name: '🐸 Katak', cat: 'hewan' },
+  { name: '🍌 Pohon Pisang', cat: 'tumbuhan' },
+  { name: '🦜 Burung Beo', cat: 'hewan' },
+  { name: '🌾 Padi', cat: 'tumbuhan' },
+];
+let draggedItem = null;
+let placements = {};
+
+function initSort() {
+  sortInitialized = true;
+  placements = {};
+  const pool = document.getElementById('items-pool');
+  const dH = document.getElementById('dropped-hewan');
+  const dT = document.getElementById('dropped-tumbuhan');
+  pool.innerHTML = ''; dH.innerHTML = ''; dT.innerHTML = '';
+  document.getElementById('sort-result').classList.remove('show');
+
+  const shuffled = [...sortItems].sort(() => Math.random()-0.5);
+  shuffled.forEach((item, idx) => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.draggable = true;
+    el.dataset.id = idx;
+    el.dataset.cat = item.cat;
+    el.dataset.name = item.name;
+    el.textContent = item.name;
+    el.addEventListener('dragstart', e => {
+      draggedItem = el;
+      setTimeout(() => el.classList.add('dragging'), 0);
+    });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    // Touch support
+    el.addEventListener('touchstart', touchStart, {passive:true});
+    el.addEventListener('touchmove', touchMove, {passive:false});
+    el.addEventListener('touchend', touchEnd);
+    pool.appendChild(el);
+  });
+}
+
+// Touch drag support
+let touchEl = null, touchClone = null;
+function touchStart(e) {
+  touchEl = e.currentTarget;
+  const t = e.touches[0];
+  touchClone = touchEl.cloneNode(true);
+  touchClone.style.cssText = `position:fixed;opacity:0.8;pointer-events:none;z-index:9999;transform:scale(1.05);`;
+  touchClone.style.left = (t.clientX - touchEl.offsetWidth/2) + 'px';
+  touchClone.style.top = (t.clientY - touchEl.offsetHeight/2) + 'px';
+  document.body.appendChild(touchClone);
+}
+function touchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  if (touchClone) {
+    touchClone.style.left = (t.clientX - touchClone.offsetWidth/2) + 'px';
+    touchClone.style.top = (t.clientY - touchClone.offsetHeight/2) + 'px';
+  }
+}
+function touchEnd(e) {
+  if (touchClone) { document.body.removeChild(touchClone); touchClone = null; }
+  const t = e.changedTouches[0];
+  const target = document.elementFromPoint(t.clientX, t.clientY);
+  const zone = target?.closest('.drop-zone');
+  if (zone) {
+    const cat = zone.id === 'dz-hewan' ? 'hewan' : 'tumbuhan';
+    dropItemToZone(touchEl, cat);
+  }
+  touchEl = null;
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('dragover');
+}
+function handleDragLeave(e) {
+  e.currentTarget.classList.remove('dragover');
+}
+function handleDrop(e, cat) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+  if (!draggedItem) return;
+  dropItemToZone(draggedItem, cat);
+  draggedItem = null;
+}
+function dropItemToZone(el, cat) {
+  const id = el.dataset.id;
+  const name = el.dataset.name;
+  placements[id] = cat;
+  el.remove();
+  const container = document.getElementById('dropped-'+cat);
+  const chip = document.createElement('div');
+  chip.className = 'dropped-chip';
+  chip.dataset.id = id;
+  chip.textContent = name;
+  chip.onclick = () => returnToPool(chip, el);
+  container.appendChild(chip);
+}
+function returnToPool(chip, originalEl) {
+  const id = chip.dataset.id;
+  delete placements[id];
+  chip.remove();
+  const pool = document.getElementById('items-pool');
+  originalEl.style.opacity = '1';
+  pool.appendChild(originalEl);
+}
+
+function checkSort() {
+  const result = document.getElementById('sort-result');
+  const total = sortItems.length;
+  const placed = Object.keys(placements).length;
+
+  if (placed < total) {
+    result.style.background = '#fff3cd';
+    result.style.color = '#856404';
+    result.style.border = '2px solid #ffc107';
+    result.innerHTML = `⚠️ Masih ada ${total - placed} item yang belum disortir!`;
+    result.classList.add('show');
+    return;
+  }
+
+  let correct = 0;
+  sortItems.forEach((item, idx) => {
+    if (placements[idx] === item.cat) correct++;
+  });
+
+  const pct = Math.round(correct/total*100);
+  if (pct === 100) {
+    result.style.background = '#d4efdf';
+    result.style.color = '#1e8449';
+    result.style.border = '2px solid #82e0aa';
+    result.innerHTML = `🏆 Sempurna! ${correct}/${total} benar! Kamu hebat banget! 🎉`;
+    confetti();
+  } else if (pct >= 60) {
+    result.style.background = '#fef9e7';
+    result.style.color = '#7d6608';
+    result.style.border = '2px solid #f9ca24';
+    result.innerHTML = `😊 Bagus! ${correct}/${total} benar. Coba lagi yang salah ya!`;
+  } else {
+    result.style.background = '#fde8e8';
+    result.style.color = '#c0392b';
+    result.style.border = '2px solid #f1948a';
+    result.innerHTML = `💪 ${correct}/${total} benar. Semangat belajar lagi!`;
+  }
+  result.classList.add('show');
+}
+
+// ==============================
+// MEMORY GAME
+// ==============================
+let memoryInitialized = false;
+let moves = 0, matchesFound = 0;
+let flipped = [], lockBoard = false;
+
+const memPairs = [
+  { emoji: '🐘', label: 'Gajah' },
+  { emoji: '🌹', label: 'Mawar' },
+  { emoji: '🦁', label: 'Singa' },
+  { emoji: '🍎', label: 'Apel' },
+  { emoji: '🐬', label: 'Lumba' },
+  { emoji: '🌵', label: 'Kaktus' },
+  { emoji: '🦋', label: 'Kupu²' },
+  { emoji: '🍌', label: 'Pisang' },
+];
+
+function initMemory() {
+  memoryInitialized = true;
+  moves = 0; matchesFound = 0; flipped = []; lockBoard = false;
+  document.getElementById('moves-count').textContent = 0;
+  document.getElementById('matches-count').textContent = 0;
+  document.getElementById('win-overlay').classList.remove('show');
+
+  const grid = document.getElementById('memory-grid');
+  const cards = [...memPairs, ...memPairs].sort(() => Math.random()-0.5);
+  grid.innerHTML = '';
+  cards.forEach((card, idx) => {
+    const el = document.createElement('div');
+    el.className = 'mem-card';
+    el.dataset.value = card.emoji;
+    el.innerHTML = `
+      <div class="mem-card-inner">
+        <div class="mem-front">?</div>
+        <div class="mem-back">${card.emoji}</div>
+      </div>`;
+    el.addEventListener('click', () => flipCard(el));
+    grid.appendChild(el);
+  });
+}
+
+function flipCard(el) {
+  if (lockBoard || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  flipped.push(el);
+  if (flipped.length === 2) {
+    lockBoard = true;
+    moves++;
+    document.getElementById('moves-count').textContent = moves;
+    checkMemMatch();
+  }
+}
+
+function checkMemMatch() {
+  const [a, b] = flipped;
+  if (a.dataset.value === b.dataset.value) {
+    a.classList.add('matched'); b.classList.add('matched');
+    matchesFound++;
+    document.getElementById('matches-count').textContent = matchesFound;
+    flipped = []; lockBoard = false;
+    if (matchesFound === memPairs.length) {
+      setTimeout(showWin, 500);
+    }
+  } else {
+    setTimeout(() => {
+      a.classList.remove('flipped'); b.classList.remove('flipped');
+      flipped = []; lockBoard = false;
+    }, 1000);
+  }
+}
+
+function showWin() {
+  const stars = moves <= 16 ? 3 : moves <= 22 ? 2 : 1;
+  document.getElementById('win-sub-text').textContent = `Kamu menemukan semua pasangan dalam ${moves} langkah!`;
+  const starsEl = document.getElementById('win-stars');
+  starsEl.innerHTML = Array(stars).fill('<span class="star">⭐</span>').map((s,i)=>`<span class="star" style="animation-delay:${i*0.2}s">⭐</span>`).join('');
+  document.getElementById('win-overlay').classList.add('show');
+  confetti();
+}
+function closeWin() {
+  document.getElementById('win-overlay').classList.remove('show');
+}
+
+// ==============================
+// WORD MATCH
+// ==============================
+let wmInitialized = false;
+
+const wmData = [
+  { question: '🐄 Hewan penghasil susu adalah...', answer: 'Sapi', options: ['Sapi', 'Kambing', 'Ayam', 'Kuda'] },
+  { question: '🌾 Tumbuhan penghasil nasi adalah...', answer: 'Padi', options: ['Jagung', 'Kedelai', 'Padi', 'Singkong'] },
+  { question: '🍯 Hewan penghasil madu adalah...', answer: 'Lebah', options: ['Kupu-kupu', 'Nyamuk', 'Lebah', 'Semut'] },
+  { question: '💊 Tumbuhan untuk obat tradisional adalah...', answer: 'Jahe', options: ['Mawar', 'Jahe', 'Kaktus', 'Melati'] },
+  { question: '🏡 Hewan yang bisa dijadikan teman di rumah...', answer: 'Kucing', options: ['Singa', 'Harimau', 'Kucing', 'Buaya'] },
+  { question: '🌬️ Tumbuhan menghasilkan gas yang kita hirup, yaitu...', answer: 'Oksigen', options: ['Karbon dioksida', 'Nitrogen', 'Oksigen', 'Hidrogen'] },
+];
+
+function initWordMatch() {
+  wmInitialized = true;
+  const container = document.getElementById('wm-pairs');
+  container.innerHTML = '';
+  document.getElementById('wm-result').classList.remove('show');
+
+  wmData.forEach((item, idx) => {
+    const shuffled = [...item.options].sort(() => Math.random()-0.5);
+    const row = document.createElement('div');
+    row.className = 'wm-row';
+    row.innerHTML = `
+      <div class="wm-word">${item.question}</div>
+      <span class="wm-arrow">→</span>
+      <select class="wm-select" id="wm-select-${idx}">
+        <option value="">-- Pilih jawaban --</option>
+        ${shuffled.map(o => `<option value="${o}">${o}</option>`).join('')}
+      </select>`;
+    container.appendChild(row);
+  });
+}
+
+function checkWordMatch() {
+  let correct = 0;
+  wmData.forEach((item, idx) => {
+    const sel = document.getElementById(`wm-select-${idx}`);
+    sel.classList.remove('correct','wrong');
+    if (sel.value === item.answer) { correct++; sel.classList.add('correct'); }
+    else if (sel.value) { sel.classList.add('wrong'); }
+  });
+
+  const result = document.getElementById('wm-result');
+  const pct = Math.round(correct/wmData.length*100);
+  if (pct === 100) {
+    result.style.background = '#d4efdf'; result.style.color = '#1e8449'; result.style.border = '2px solid #82e0aa';
+    result.innerHTML = `🏆 Sempurna! ${correct}/${wmData.length} benar! Kamu genius! 🎉`;
+    confetti();
+  } else if (pct >= 60) {
+    result.style.background = '#fef9e7'; result.style.color = '#7d6608'; result.style.border = '2px solid #f9ca24';
+    result.innerHTML = `😊 Lumayan! ${correct}/${wmData.length} benar. Coba lagi ya!`;
+  } else {
+    result.style.background = '#fde8e8'; result.style.color = '#c0392b'; result.style.border = '2px solid #f1948a';
+    result.innerHTML = `💪 ${correct}/${wmData.length} benar. Pelajari lagi materinya, kamu pasti bisa!`;
+  }
+  result.classList.add('show');
+}
+
+// ==============================
+// CONFETTI
+// ==============================
+function confetti() {
+  const colors = ['#2ecc71','#f9ca24','#74b9ff','#fd79a8','#a29bfe','#ff7675','#00cec9'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left: ${Math.random()*100}vw;
+      top: -20px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration: ${2+Math.random()*2}s;
+      animation-delay: ${Math.random()*1}s;
+      transform: rotate(${Math.random()*360}deg);
+      width: ${6+Math.random()*8}px;
+      height: ${10+Math.random()*8}px;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+</script>
+</body>
+</html>
